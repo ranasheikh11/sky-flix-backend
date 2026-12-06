@@ -99,7 +99,7 @@ def extract_media_sync(url: str) -> dict[str, Any]:
             )
 
     if not info:
-        raise last_exc or ValueError("No media information returned by extractor.")
+        raise ValueError(str(last_exc) if last_exc else "No media information returned by extractor.")
 
     # If a playlist wrapper is returned for a single URL, take the first entry
     if "entries" in info and info["entries"]:

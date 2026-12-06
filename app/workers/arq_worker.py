@@ -35,7 +35,10 @@ async def extract_media_task(ctx: dict[str, Any], normalized_url: str) -> dict[s
     if cached:
         return cached
 
-    result = await extract_media_async(normalized_url)
+    try:
+        result = await extract_media_async(normalized_url)
+    except Exception as exc:
+        raise RuntimeError(str(exc)) from None
     await cache.set_json(cache_key, result, ttl_seconds=settings.cache_ttl_seconds)
     logger.info("Worker extracted and cached %s", normalized_url)
     return result

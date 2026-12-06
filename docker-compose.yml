@@ -1,10 +1,9 @@
 services:
   redis:
     image: redis:7-alpine
+    container_name: skystream-redis
     restart: unless-stopped
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --appendonly no
-    ports:
-      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -13,6 +12,7 @@ services:
 
   api:
     build: .
+    container_name: skystream-api
     restart: unless-stopped
     env_file:
       - .env
@@ -31,6 +31,7 @@ services:
 
   worker:
     build: .
+    container_name: skystream-worker
     restart: unless-stopped
     command: ["arq", "app.workers.arq_worker.WorkerSettings"]
     env_file:
