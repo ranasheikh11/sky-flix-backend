@@ -1,0 +1,10 @@
+[project]
+name = "vidmate-backend"
+version = "0.1.0"
+description = "Lightweight, scalable FastAPI + yt-dlp extraction backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["tests"]
